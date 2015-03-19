@@ -1,1 +1,14 @@
-Welcome to the staging-client-java wiki!
+# Staging Client
+
+The staging client is a Java-based library designed for developers to be able to add staging collection and calculation to their applications.  Some of the features include:
+
+- Get a schema definition
+- Get a list of tables involved in a schema
+- Get a table definition
+- Get a list of schemas a table is involved in
+- Perform schema selection based on a set of input
+- Perform staging calculations
+
+The implementation of staging algorithms is completely data-driven.  In other words, the logic to build data entry screens and to stage cases is completely contained in the schema and tables files.  
+
+The staging logic is also available through a REST API at https://api.seer.cancer.gov.  The REST API and the Java library share the same data and logic.
