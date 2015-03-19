@@ -2,6 +2,10 @@
 
 **Using the Library**
 
+**Supported Algorithms**
+
+- [[Collaborative Staging]]
+
 **Technical Specifications**
 
 - [[Schema]]
