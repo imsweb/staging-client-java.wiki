@@ -1,8 +1,8 @@
 [[Home]]
 
-Using the Library
+**Using the Library**
 
-Technical Specifications
+**Technical Specifications**
 
 - [[Schema]]
 - [[Table]]
