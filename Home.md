@@ -6,7 +6,7 @@ The staging client is a Java-based library designed for developers to be able to
 - Get a list of tables involved in a schema
 - Get a table definition
 - Get a list of schemas a table is involved in
-- Perform schema selection based on a set of input
+- Perform schema selection based on a set of inputs
 - Perform staging calculations
 
 The implementation of staging algorithms is completely data-driven.  In other words, the logic to build data entry screens and to stage cases is completely contained in the schema and tables files.  
