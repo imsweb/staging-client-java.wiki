@@ -9,6 +9,6 @@ The staging client is a Java-based library designed for developers to be able to
 - Perform schema selection based on a set of inputs
 - Perform staging calculations
 
-The implementation of staging algorithms is completely data-driven.  In other words, the logic to build data entry screens and to stage cases is completely contained in the schema and tables files.  
+The implementation of staging algorithms is completely data-driven.  In other words, the logic to build data entry screens and to stage cases is completely contained within the schema and tables files.
 
 The staging logic is also available through a REST API at https://api.seer.cancer.gov.  The REST API and the Java library share the same data and logic.
