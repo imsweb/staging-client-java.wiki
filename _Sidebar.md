@@ -4,7 +4,7 @@
 
 **Supported Algorithms**
 
-- [[Collaborative Staging]]
+- [[Collaborative Stage]]
 
 **Technical Specifications**
 
