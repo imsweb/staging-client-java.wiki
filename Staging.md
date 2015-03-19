@@ -1,0 +1,1 @@
+Placeholder for technical information on how schemas and tables are processed for staging.
