@@ -1,6 +1,6 @@
 [[Home]]
 
-**Using the Library**
+[[Using the Library]]
 
 **Supported Algorithms**
 
