@@ -2,6 +2,8 @@
 
 [[Using the Library]]
 
+**API**
+
 - [[findMatchingTableRow]]
 - [[getInputs]]
 - [[getInvolvedSchemas]]
