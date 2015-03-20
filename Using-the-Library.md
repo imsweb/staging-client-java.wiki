@@ -19,8 +19,8 @@ The staging library supports the following APIs:
 | getSchemaIds | Return the complete list a schema identifiers |
 | getTable | Return a table based on table identifier |
 | getTableIds | Return the complete list of table identifiers |
-| isCodeValid | Return true if the passed field and value are valid in the specified schema |
-| isValidHistology | Return true if the histology is valid | 
-| isValidSite | Return true if the primary site is valid |
+| isCodeValid | Return `true` if the passed field and value are valid in the specified schema |
+| isValidHistology | Return `true` if the histology is valid | 
+| isValidSite | Return `true` if the primary site is valid |
 | lookupSchema | Look up a schema based on a set of inputs |
 | stage | Stage a case |
