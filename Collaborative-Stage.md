@@ -7,5 +7,5 @@ Versions supported:
 To use the Collaborative Stage algorithm use the `CsDataProvider`.
 
 ```java
-Staging s = Staging.getInstance(CsDataProvider.getInstance(CsVersion.v020550));
+Staging.getInstance(CsDataProvider.getInstance(CsVersion.v020550));
 ```
