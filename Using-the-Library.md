@@ -5,3 +5,22 @@ For example, to get an instance of the Collaborative Staging algorithm
 ```java
 Staging staging = Staging.getInstance(CsDataProvider.getInstance(CsVersion.v020550));
 ```
+
+The staging library supports the following API:
+
+| API | Description          |
+| ------------- | ----------- |
+| getSchemaIds | Return the complete list a schema identifiers |
+| getSchema | Return a schema based on schema identifier |
+| isCodeValid | Return true if the passed field and value are valid in the specified schema |
+| isValidSite | Return true if the primary site is valid |
+| isValidHistology | Return true if the histology is valid | 
+| lookupSchema | Look up a schema based on a set of inputs |
+| getTableIds | Return the complete list of table identifiers |
+| getTable | Return a table based on table identifier |
+| findMatchingTableRow | For a given table, return the index of the row that matches the key/value combination |
+| getInvolvedTables | Return a list of tables identifiers involved in the specified schema |
+| getInvolvedSchemas | Return a list of schema identifiers which the specified table is used in |
+| getInputs | Looks at all tables involved in the mapping and returns a list of input keys that may be used during staging |
+| getOutputs | Looks at all tables involved in the mapping and returns a list of output keys that may be created during staging |
+| stage | Stage a case |
