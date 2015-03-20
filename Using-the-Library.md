@@ -6,7 +6,7 @@ For example, to get an instance of the Collaborative Staging algorithm
 Staging staging = Staging.getInstance(CsDataProvider.getInstance(CsVersion.v020550));
 ```
 
-The staging library supports the following API:
+The staging library supports the following APIs:
 
 | API | Description          |
 | ------------- | ----------- |
