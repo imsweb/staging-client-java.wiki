@@ -3,7 +3,7 @@ Everything starts with getting an instance of the `Staging` object.  There are `
 For example, to get an instance of the Collaborative Staging algorithm
 
 ```java
-Staging s = Staging.getInstance(CsDataProvider.getInstance(CsVersion.v020550));
+Staging.getInstance(CsDataProvider.getInstance(CsVersion.v020550));
 ```
 
 The staging entity supports the following APIs:
