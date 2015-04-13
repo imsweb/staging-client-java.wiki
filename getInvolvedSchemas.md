@@ -5,6 +5,7 @@ Return a `Set` of schema identifiers which a table is used in.
 A schema can use a table in the following places:
 
 - schema selection
+- input validation
 - an an inclusion/exclusion for a mapping
 - the table path of a mapping
 
