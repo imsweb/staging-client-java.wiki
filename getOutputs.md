@@ -21,6 +21,4 @@ Set<String> outputs = staging.getOutputs(schema);
 
 Assert.assertEquals(41, outputs.size());
 Assert.assertTrue(outputs.contains("ss77"));
-
-// get outputs with context
 ```
