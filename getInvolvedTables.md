@@ -18,9 +18,10 @@ public Set<String> getInvolvedTables(String schemaId)
 ```java
 Staging staging = Staging.getInstance(CsDataProvider.getInstance(CsVersion.v020550));
 
-// list all tables used in the "brain" schema"
+// get all tables used in the "brain" schema"
 Set<String> tables = staging.getInvolvedTables("brain");
 
+Assert.assertEquals(61, tables.size());
 Assert.assertTrue(tables.contains("schema_selection_brain"));
 Assert.assertTrue(tables.contains("ssf7_sqk"));
 Assert.assertTrue(tables.contains("ajcc6_n_codes"));
