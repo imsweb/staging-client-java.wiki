@@ -16,29 +16,32 @@ public Set<String> getInputs(StagingSchema schema, Map<String, String> context)
 ```java
 Staging staging = Staging.getInstance(CsDataProvider.getInstance(CsVersion.v020550));
 
-Assert.assertEquals(Sets.newHashSet("extension", "site", "extension_eval", "mets_eval", "nodes_eval", "nodes", 
-                                    "hist", "year_dx", "cs_input_version_original", "mets"),
-                staging.getInputs(staging.getSchema("adnexa_uterine_other")));
+Assert.assertEquals(Sets.newHashSet("extension", "site", "extension_eval", 
+    "mets_eval", "nodes_eval", "nodes", "hist", "year_dx", 
+    "cs_input_version_original", "mets"),
+    staging.getInputs(staging.getSchema("adnexa_uterine_other")));
 
-Assert.assertEquals(Sets.newHashSet("site", "nodes_pos", "mets_eval", "nodes_eval", "ssf16", "ssf15", "ssf13",
-                                    "cs_input_version_original", "lvi", "extension", "extension_eval", "ssf1", 
-                                    "ssf2", "ssf3", "hist", "ssf4", "nodes", "ssf5", "year_dx", "mets"),
-                staging.getInputs(staging.getSchema("testis")));
+Assert.assertEquals(Sets.newHashSet("site", "nodes_pos", "mets_eval", 
+    "nodes_eval", "ssf16", "ssf15", "ssf13", "cs_input_version_original", 
+    "lvi", "extension", "extension_eval", "ssf1", "ssf2", "ssf3", "hist", 
+    "ssf4", "nodes", "ssf5", "year_dx", "mets"),
+    staging.getInputs(staging.getSchema("testis")));
 
         // test with and without context
-Assert.assertEquals(Sets.newHashSet("site", "nodes_eval", "mets_eval", "ssf10", "cs_input_version_original", 
-                                    "ssf8", "extension", "extension_eval", "ssf1", "ssf3","hist", "nodes", 
-                                    "year_dx", "grade", "mets"),
-                staging.getInputs(staging.getSchema("prostate")));
+Assert.assertEquals(Sets.newHashSet("site", "nodes_eval", "mets_eval", 
+    "ssf10", "cs_input_version_original", "ssf8", "extension", "extension_eval", 
+    "ssf1", "ssf3","hist", "nodes", "year_dx", "grade", "mets"),
+    staging.getInputs(staging.getSchema("prostate")));
 
 Map<String, String> context = new HashMap<String, String>();
 context.put(StagingData.PRIMARY_SITE_KEY, "C619");
 context.put(StagingData.HISTOLOGY_KEY, "8120");
 context.put(StagingData.YEAR_DX_KEY, "2004");
 
-// for that context, neither AJCC6 or 7 should be calculated so "grade" and "ssf1" should not be list of inputs
-Assert.assertEquals(Sets.newHashSet("site", "nodes_eval", "mets_eval", "ssf10", "cs_input_version_original",
-                                    "ssf8", "extension", "extension_eval", "ssf3", "hist", "nodes", "year_dx",
-                                    "mets"),
-                staging.getInputs(staging.getSchema("prostate"), context));
+// for that context, neither AJCC6 or 7 should be calculated so "grade" and "ssf1" 
+// should not be in the set of inputs
+Assert.assertEquals(Sets.newHashSet("site", "nodes_eval", "mets_eval", "ssf10", 
+    "cs_input_version_original", "ssf8", "extension", "extension_eval", "ssf3", 
+    "hist", "nodes", "year_dx", "mets"),
+    staging.getInputs(staging.getSchema("prostate"), context));
 ```
