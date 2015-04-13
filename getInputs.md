@@ -1,6 +1,6 @@
 #### Description
 
-Examine all tables involved in a schema and return a `Set` of input keys that could be used.  As each mapping is examined, any mapped inputs are taken into effect.  In addition, the inputs from each mapping will only be included if it passes the inclusion/exclusion criteria based on the context.  Note that if an input to a table was not a supplied input (i.e. it was created as an output of a previous table) it will not be included in the list of inputs.  The inputs will also include any used in schema selection.  
+Examine all tables involved in a schema and return a `Set` of input keys that could be used when staging.  As each mapping is examined, any mapped inputs are taken into effect.  In addition, the inputs from each mapping will only be included if it passes the inclusion/exclusion criteria based on the context.  Note that if an input to a table was not a supplied input (i.e. it was created as an output of a previous table) it will not be included in the list of inputs.  The inputs will also include any used in schema selection.  
 
 The most common use-case for this API is to determine the required inputs for a schema after performing schema selection.  For example, depending on the histology range certain inputs may not be used in the staging process and therefore do not need to be supplied to the staging API.  This helps in building intelligent data-entry screens that only collect information that is actually needed.
 
