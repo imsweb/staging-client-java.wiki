@@ -27,18 +27,19 @@ Assert.assertEquals(Sets.newHashSet("site", "nodes_pos", "mets_eval",
     "ssf4", "nodes", "ssf5", "year_dx", "mets"),
     staging.getInputs(staging.getSchema("testis")));
 
-        // test with and without context
+// test without context
 Assert.assertEquals(Sets.newHashSet("site", "nodes_eval", "mets_eval", 
     "ssf10", "cs_input_version_original", "ssf8", "extension", "extension_eval", 
     "ssf1", "ssf3","hist", "nodes", "year_dx", "grade", "mets"),
     staging.getInputs(staging.getSchema("prostate")));
 
+// test with context
 Map<String, String> context = new HashMap<String, String>();
 context.put(StagingData.PRIMARY_SITE_KEY, "C619");
 context.put(StagingData.HISTOLOGY_KEY, "8120");
 context.put(StagingData.YEAR_DX_KEY, "2004");
 
-// for that context, neither AJCC6 or 7 should be calculated so "grade" and "ssf1" 
+// for this context, neither AJCC6 or 7 should be calculated so "grade" and "ssf1" 
 // should not be in the set of inputs
 Assert.assertEquals(Sets.newHashSet("site", "nodes_eval", "mets_eval", "ssf10", 
     "cs_input_version_original", "ssf8", "extension", "extension_eval", "ssf3", 
