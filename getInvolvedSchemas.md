@@ -18,7 +18,11 @@ Set<String> getInvolvedSchemas(String tableId)
 ```java
 Staging staging = Staging.getInstance(CsDataProvider.getInstance(CsVersion.v020550));
 
-// list all schemas which use the table "ssf1_jpd"
-Assert.assertEquals(Sets.newHashSet("kidney_renal_pelvis", "bladder", "urethra")), 
-    staging.getInvolvedSchemas("ssf1_jpd"));
+// get all schemas which use the table "ssf1_jpd"
+Set<String> schemas = staging.getInvolvedSchemas("ssf1_jpd");
+
+Assert.assertEquals(3, schemas.size());
+Assert.assertTrue(schemas.contains("kidney_renal_pelvis"));
+Assert.assertTrue(schemas.contains("bladder"));
+Assert.assertTrue(schemas.contains("urethra"));
 ```
