@@ -17,6 +17,8 @@ public Set<String> getInvolvedTables(String schemaId)
 
 ```java
 Staging staging = Staging.getInstance(CsDataProvider.getInstance(CsVersion.v020550));
+
+// list all tables used in the "brain" schema"
 Set<String> tables = staging.getInvolvedTables("brain");
 
 Assert.assertTrue(tables.contains("schema_selection_brain"));
