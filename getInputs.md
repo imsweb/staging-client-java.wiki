@@ -4,7 +4,7 @@ Examine all tables involved in a schema and return a `Set` of input keys that co
 
 The most common use-case for this API is to determine the required inputs for a schema after performing schema selection.  For example, depending on the histology range certain inputs may not be used in the staging process and therefore do not need to be supplied to the staging API.  This helps in building intelligent data-entry screens that only collect information that is actually needed.
 
-There are multiple versions of the API, however the two most useful operate on a single schema and optionally supply a context to use for evaluation.
+There are multiple versions of the API, however the two commonly used operate on a single schema and optionally supply a context to use for evaluation.
 
 ```java
 public Set<String> getInputs(StagingSchema schema)
