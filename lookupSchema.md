@@ -8,6 +8,16 @@ public List<StagingSchema> lookupSchema(SchemaLookup lookup)
 
 Look up a schema based on site, histology and an optional set of discriminators.
 
+Staging a case requires determining the correct schema.  Schemas a determined based on primary site, histology and optionally one or more discriminators. Each staging algorithm has a `SchemaLookup` object customized for the specific inputs needed to lookup a schema.
+
+For Collaborative Staging, use the `CsSchemaLookup` object. Here is a lookup based on site and histology.
+
+```java
+List<StagingSchema> lookup = staging.lookupSchema(new CsSchemaLookup("C629", "9231"));
+```
+
+If the call returns a single result, then it was successful and that schema can be used to determine the inputs needed for staging. If it returns more than one result, then it needs one or more discriminators. Information about the required discriminator is included in the list of results. In the Collaborative Staging example, the field ssf25 is always used as the discriminator. Other staging algorithms may use different sets of discriminators that can be determined based on the result.
+
 #### Examples
 
 ```java
