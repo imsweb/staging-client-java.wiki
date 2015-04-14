@@ -1,10 +1,18 @@
-#### Description
-
-Stage a case.
-
 ```java
 public StagingData stage(StagingData data)
 ```
+
+#### Description
+
+Staging a case requires first knowing which schema you are working with. Once you have the schema, you can tell which fields (keys) need to be collected and supplied to the stage method call.
+
+A `StagingData` object is used to make staging calls. All inputs to staging should be set on the `StagingData` object and the staging call will add the results. The results include:
+
+output - all output values resulting from the calculation
+errors - a list of errors and their descriptions
+path - an ordered list of the tables that were used in the calculation
+
+Each algorithm has a specific `StagingData` entity which helps with preparing and evaluating staging calls. For Collaborative Staging, use `CsStagingData`. You only need to include inputs that are used in the schema being staged.
 
 #### Examples
 
