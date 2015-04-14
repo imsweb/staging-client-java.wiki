@@ -1,4 +1,4 @@
-Tables represent the building blocks of the staging instructions specified in schemas. Tables are used to define schema selection criteria, input validation and staging logic. Tables include the following information:
+A `StagingTable` represents the building blocks of the staging instructions specified in a `StagingSchema`. Tables are used to define schema selection criteria, input validation and staging logic. A `StagingTable` includes the following information:
 
 - table identifier (i.e. "ajcc7_stage")
 - algorithm identifier (i.e. "cs")
