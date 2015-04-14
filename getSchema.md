@@ -1,3 +1,5 @@
+#### API
+
 ```java
 public StagingSchema getSchema(String id)
 ```
