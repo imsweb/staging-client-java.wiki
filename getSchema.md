@@ -1,10 +1,10 @@
-#### Description
-
-Get a `StagingSchema` based on schema identifier.
-
 ```java
 public StagingSchema getSchema(String id)
 ```
+
+#### Description
+
+Get a `StagingSchema` based on schema identifier.
 
 #### Examples
 
