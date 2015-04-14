@@ -1,3 +1,7 @@
+```java
+public Set<String> getInvolvedTables(String schemaId)
+```
+
 #### Description
 
 Return a `Set` of tables identifiers involved in a schema.
@@ -8,10 +12,6 @@ A schema can use a table in the following places:
 - input validation
 - an an inclusion/exclusion for a mapping
 - the table path of a mapping
-
-```java
-public Set<String> getInvolvedTables(String schemaId)
-```
 
 #### Examples
 
