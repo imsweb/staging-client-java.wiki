@@ -1,4 +1,4 @@
-Schemas represent sets of specific staging instructions. Determining the schema to use for staging is based on primary site, histology and sometimes additional discrimator values. Schemas include the following information:
+A `StagingSchema` represents sets of specific staging instructions. Determining the schema to use for staging is based on primary site, histology and sometimes additional discrimator values. A `StagingSchema` includes the following information:
 
 - schema identifier (i.e. "prostate")
 - algorithm identifier (i.e. "cs")
