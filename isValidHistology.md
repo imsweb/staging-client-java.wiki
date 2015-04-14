@@ -11,7 +11,7 @@ public boolean isValidHistology(String histology)
 ```java
 Staging staging = Staging.getInstance(CsDataProvider.getInstance(CsVersion.v020550));
 
-// non-valid histologies
+// invalid histologies
 Assert.assertFalse(staging.isValidHistology(null));
 Assert.assertFalse(staging.isValidHistology(""));
 Assert.assertFalse(staging.isValidHistology("810"));
