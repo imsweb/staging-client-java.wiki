@@ -1,10 +1,10 @@
-#### Description
-
-Get a `StagingTable` based on table identifier.
-
 ```java
 public StagingTable getTable(String id)
 ```
+
+#### Description
+
+Get a `StagingTable` based on table identifier.
 
 #### Examples
 
