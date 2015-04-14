@@ -6,7 +6,7 @@
 
 **Getting Started**
 
-[[Using the Library]]
+- [[Using the Library]]
 
 **API**
 
