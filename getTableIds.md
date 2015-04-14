@@ -1,10 +1,10 @@
-#### Description
-
-Return a `Set` of all table identifiers.
-
 ```java
 public Set<String> getTableIds()
 ```
+
+#### Description
+
+Return a `Set` of all table identifiers.
 
 #### Examples
 
