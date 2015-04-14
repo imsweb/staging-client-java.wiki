@@ -1,10 +1,10 @@
-#### Description
-
-Return true if the passed code is a valid histology.
-
 ```java
 public boolean isValidHistology(String histology)
 ```
+
+#### Description
+
+Return true if the passed code is a valid histology.
 
 #### Examples
 
