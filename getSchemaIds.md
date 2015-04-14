@@ -1,10 +1,10 @@
-#### Description
-
-Return a `Set` of all schema identifiers.
-
 ```java
 public Set<String> getSchemaIds()
 ```
+
+#### Description
+
+Return a `Set` of all schema identifiers.
 
 #### Examples
 
