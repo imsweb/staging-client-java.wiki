@@ -42,7 +42,8 @@ for (StagingSchema schema : lookup)
 Assert.assertEquals("nasopharynx", lookup.get(0).getId());
 Assert.assertEquals(Integer.valueOf(34), lookup.get(0).getSchemaNum());
 
-// valid combination that requires a discriminator but is supplied a bad disciminator value
+// valid combination that requires a discriminator but is supplied a bad
+// disciminator value
 lookup = staging.lookupSchema(new CsSchemaLookup("C111", "8200", "999"));
 Assert.assertEquals(0, lookup.size());
 
