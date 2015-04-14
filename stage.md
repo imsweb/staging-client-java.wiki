@@ -34,6 +34,7 @@ data.setSsf(1, "020");
 // perform the staging
 staging.stage(data);
 
+// check results
 Assert.assertEquals(Result.STAGED, data.getResult());
 Assert.assertEquals("urethra", data.getSchemaId());
 Assert.assertEquals(0, data.getErrors().size());
