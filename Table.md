@@ -8,13 +8,13 @@ Tables represent the building blocks of the staging instructions specified in sc
 - list of column definitions
 - list of table data
 
-To get a list of all table identifiers,
+To get a `Set` of all table identifiers,
 
 ```java
 Set<String> tableIds = staging.getTableIds();
 ```
 
-That list will be quite large. To get a list of table indentifiers involved in a particular schema,
+That `Set` will be quite large. To get a `Set` of table indentifiers involved in a particular schema,
 
 ```java
 Set<String> tableIds = staging.getInvolvedTables("prostate");
