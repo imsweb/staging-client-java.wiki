@@ -6,7 +6,7 @@ public StagingData stage(StagingData data)
 
 #### Description
 
-Staging a case requires first knowing which schema you are working with. Once you have the schema, you can tell which fields (keys) need to be collected and supplied to the stage method call.
+Staging a case requires first knowing which schema you are working with. Once you determine the schema (using [[lookupSchema]]) you can determine which fields (keys) need to be collected and supplied to the stage method call.
 
 A `StagingData` object is used to make staging calls. All inputs to staging should be set on the `StagingData` object and the staging call will add the results. The results include:
 
