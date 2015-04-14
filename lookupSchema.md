@@ -34,7 +34,8 @@ Assert.assertEquals(2, lookup.size());
 for (StagingSchema schema : lookup)
     Assert.assertEquals(Sets.newHashSet("ssf25"), schema.getSchemaDiscriminators());
 
-// valid combination that requires discriminator and a good discriminator is supplied
+// valid combination that requires discriminator and a good discriminator is 
+// supplied
 lookup = staging.lookupSchema(new CsSchemaLookup("C111", "8200", "010"));
 Assert.assertEquals(1, lookup.size());
 for (StagingSchema schema : lookup)
