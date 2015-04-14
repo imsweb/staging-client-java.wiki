@@ -1,18 +1,11 @@
-#### Description
-
-For a given table, return the index of the row that matches the supplied input.  If there was no match found, `null` is returned.  There are two versions of the this API.  
-
-The first version takes a single key/value combination to look for:
-
 ```java
 public Integer findMatchingTableRow(String tableId, String key, String value)
-```
-
-The second version accepts a context which contains one or more key/values.  
-
-```java
 public Integer findMatchingTableRow(String tableId, Map<String, String> context)
 ```
+
+#### Description
+
+For a given table, return the index of the row that matches the supplied input.  If there was no match found, `null` is returned.  There are two versions of the this API.  The first takes a single key/value combination while the second accepts a context which contains one or more key/values.  
 
 #### Examples
 
