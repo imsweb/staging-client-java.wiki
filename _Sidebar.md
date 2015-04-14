@@ -1,5 +1,9 @@
 [[Home]]
 
+**Supported Algorithms**
+
+- [[Collaborative Stage]]
+
 [[Using the Library]]
 
 **API**
@@ -18,10 +22,6 @@
 - [[isValidSite]]
 - [[lookupSchema]]
 - [[stage]]
-
-**Supported Algorithms**
-
-- [[Collaborative Stage]]
 
 **Technical Specifications**
 
