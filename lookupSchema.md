@@ -13,7 +13,8 @@ Staging a case requires first determining the correct schema.  Schemas can be lo
 For Collaborative Staging, use the `CsSchemaLookup` object. Here is a lookup based on site and histology.
 
 ```java
-List<StagingSchema> lookup = staging.lookupSchema(new CsSchemaLookup("C629", "9231"));
+CsSchemalookup input = new CsSchemaLookup("C629", "9231");
+List<StagingSchema> lookup = staging.lookupSchema(input);
 ```
 
 If the call returns a single result, then it was successful and that schema can be used to determine the inputs needed for staging. If it returns more than one result, then it needs one or more discriminators. Information about the required discriminator is included in the list of results. In the Collaborative Staging example, the field ssf25 is always used as the discriminator. Other staging algorithms may use different sets of discriminators that can be determined based on the result.
