@@ -1,3 +1,5 @@
+#### API
+
 ```java
 public StagingTable getTable(String id)
 ```
