@@ -1,10 +1,10 @@
-#### Description
-
-Check the code validity of a single field for a specific schema.  If the schema or field do no exist, false will be returned.
-
 ```java
 public boolean isCodeValid(String schemaId, String key, String value)
 ```
+
+#### Description
+
+Check the code validity of a single field for a specific schema.  If the schema or field do no exist, false will be returned.
 
 #### Examples
 
