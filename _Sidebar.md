@@ -8,7 +8,7 @@
 
 - [[Using the Library]]
 
-**API**
+**API Documentation**
 
 - [[findMatchingTableRow]]
 - [[getInputs]]
