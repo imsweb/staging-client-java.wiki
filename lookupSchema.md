@@ -8,7 +8,7 @@ public List<StagingSchema> lookupSchema(SchemaLookup lookup)
 
 Look up a schema based on site, histology and an optional set of discriminators.
 
-Staging a case requires determining the correct schema.  Schemas a determined based on primary site, histology and optionally one or more discriminators. Each staging algorithm has a `SchemaLookup` object customized for the specific inputs needed to lookup a schema.
+Staging a case requires first determining the correct schema.  Schemas can be looked up based on primary site, histology and optionally one or more discriminators. Each staging algorithm has a `SchemaLookup` object customized for the specific inputs needed to lookup a schema.
 
 For Collaborative Staging, use the `CsSchemaLookup` object. Here is a lookup based on site and histology.
 
