@@ -1,10 +1,10 @@
-#### Description
-
-Return true if the passed code is a valid primary site.
-
 ```java
 public boolean isValidSite(String site)
 ```
+
+#### Description
+
+Return true if the passed code is a valid primary site.
 
 #### Examples
 
