@@ -4,6 +4,8 @@
 
 - [[Collaborative Stage]]
 
+**Getting Started**
+
 [[Using the Library]]
 
 **API**
