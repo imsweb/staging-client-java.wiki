@@ -1,10 +1,10 @@
-#### Description
-
-Look up a schema based on site, histology and an optional set of discriminators.
-
 ```java
 public List<StagingSchema> lookupSchema(SchemaLookup lookup)
 ```
+
+#### Description
+
+Look up a schema based on site, histology and an optional set of discriminators.
 
 #### Examples
 
