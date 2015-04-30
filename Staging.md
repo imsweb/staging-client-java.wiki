@@ -73,12 +73,12 @@ public enum Result {
 Staging can be broken down into these steps.
 
 1. [Initial Validation](#initial-validation)
-2. Schema Selection
-3. Staging Errors
-4. Input Validation and Defaults
-5. Initial Context
-6. Process Mappings
-7. Results
+2. [Schema Selection](#schema-selection)
+3. [Staging Errors](#staging-errors)
+4. [Input Validation and Defaults](#input-validation-and-defaults)
+5. [Initial Context](#initial-context)
+6. [Process Mappings](#process-mappings)
+7. [Results](#results)
 
 ### Initial Validation
 
