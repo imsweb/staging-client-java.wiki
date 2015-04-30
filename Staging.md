@@ -72,7 +72,7 @@ public enum Result {
 
 Staging can be broken down into these steps.
 
-1. Initial Validation
+1. [Initial Validation](#initial-validation)
 2. Schema Selection
 3. Staging Errors
 4. Input Validation and Defaults
