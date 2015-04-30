@@ -1,20 +1,20 @@
 This is a technical overview of the process of staging a case.  
 
-Each version of each staging algorithm consists of a set of `StagingSchema` and `StagingTable` entities.  All logic and validation
-are contained within those entities.  In other words, there is no hidden logic within the library.  The schemas and tables are
-represented internally by JSON files (which are the same JSON files that SEER*API provides).  For example, here are the entities
-for algorithm "cs" and version "02.05.50":
+Each version of each staging algorithm consists of a set of `StagingSchema` and `StagingTable` entities.  All 
+logic and validation are contained within those entities.  In other words, there is no hidden logic within the 
+library.  The schemas and tables are represented internally by JSON files (which are the same JSON files that 
+SEER*API provides).  For example, here are the entities for algorithm "cs" and version "02.05.50":
 
 [Schemas](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/schemas)    
 [Tables](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/tables)
 
-The process of staging is actually the processing of a schema and all tables it references to produce output.  It starts with
-calling `stage(StagingData data)`.  The `StagingData` passed to the API contains the user input for the staging call.  At the end
-of the call, it will also contain the results.
+The process of staging is actually the processing of a schema and all tables it references to produce output.  It 
+starts with calling `stage(StagingData data)`.  The `StagingData` passed to the API contains the user input for 
+the staging call.  At the end of the call, it will also contain the results.
 
-At the start of staging, a "context" is created.  The context consists of a map of key/value pairs.  The context starts off with
-the input supplied to the `stage` call.  Each step in the staging process can add entries to the context or modify existing
-entries.
+At the start of staging, a "context" is created.  The context consists of a map of key/value pairs.  The context 
+starts off with the input supplied to the `stage` call.  Each step in the staging process can add entries to the 
+context or modify existing entries.
 
 For the purpose of this example, assume this input is supplied to the `stage` call:
 
@@ -44,8 +44,8 @@ For the purpose of this example, assume this input is supplied to the `stage` ca
 
 At the end of staging process, the data in the context represents the results of the staging call.
 
-In addition to staging output, the `result` in the `StagingData` is set to a value indicating whether the case was staged or if
-there were errors.  The values include:
+In addition to staging output, the `result` in the `StagingData` is set to a value indicating whether the case was
+staged or if there were errors.  The values include:
 
 ```java
 // list of all Staging Result types
