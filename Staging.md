@@ -211,7 +211,7 @@ public enum Type {
 ### Input Validation and Defaults
 
 The next step is that all supplied inputs in the context are trimmed or trailing space.  There is no difference in processing
-between "", " ", or "       ".  All will be evaluated as "".
+between "", "&nbsp;", or "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;".  All will be evaluated as "".
 
 As this stage, all the inputs in the selected [Stomach](https://github.com/imsweb/staging-client-java/blob/master/src/main/resources/algorithms/cs/02.05.50/schemas/stomach.json)
 schema are iterated over and the following steps are taken for each one:  
