@@ -80,7 +80,7 @@ Staging can be broken down into these steps.
 6. Process Mappings
 7. Results
 
-### Site and Histolgy Validation
+### Initial Validation
 
 There are certain field requirements that must be valid to even attempt staging.  The full list of required and valid inputs needed
 to stage are not understood until the schema is determined.  Primary site and histology are the minimum requirements for schema
