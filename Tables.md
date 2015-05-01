@@ -303,7 +303,9 @@ Initial context:
 Result:
 
 The final row is matched in this example.  Both ENDPOINT types are ERROR so the context is left unchanged.  If this was processed
-while staging, the staging results would have added an 2 errors indicating a match was not found.
+while staging, the staging results would have added an 2 errors to the results.  One would include the string
+"Bad set of values" and the other would be a more generic message indicating the table identifier and values 
+that were used to match.
 
 ```json
 {
