@@ -27,6 +27,6 @@
 
 **Technical Specifications**
 
-- [[Schema]]
-- [[Table]]
+- [[Schemas]]
+- [[Tables]]
 - [[Staging]]
