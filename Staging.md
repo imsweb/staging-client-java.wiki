@@ -126,7 +126,7 @@ And here is what that schema selection table looks like.  This particular exampl
 ```
 
 The context is matched against all the schema selection tables to determine a list of matching schemas.  For more information about
-processing tables, see [Table](#processing-a-table) for a complete description.  If no maching schemas are found, then staging stops with a
+processing tables, see [[Table]](#processing-a-table) for a complete description.  If no maching schemas are found, then staging stops with a
 result of `Result.FAILED_NO_MATCHING_SCHEMA`.  If multiple matching schemas are found, then staging stops with a result of
 `Result.FAILED_MULITPLE_MATCHING_SCHEMAS`.  If a single schema is found, processing continues.
 
@@ -173,9 +173,9 @@ The "cs_year_validation" table is used to check the incoming "year_dx" value of 
 ```
 
 This table contains a special variable called "ctx_current_year".  That value will automatically be replaced with the actual
-current year when matching the table.  Our context matchesthe first line since "2013" is between "2004" and "2015".  The second
+current year when matching the table.  Our context matches the first line since "2013" is between "2004" and "2015".  The second
 input has a value of "\*" which means to match any value.  Year is considered valid and processing continues.  For more information
-about matching tables, see [Table](#processing-a-table).
+about matching tables, see [[Table]](#processing-a-table).
 
 ### Staging errors
 
@@ -290,7 +290,7 @@ schema are iterated over and the following steps are taken for each one:
     will be added.  Otherwise an error of `Type.INVALID_NON_REQUIRED_INPUT` will be added.  Non-required input errors are less
     important since they do not affect the staging outputs.
 
-    For complete information about matching tables, see [Table](#processing-a-table).
+    For complete information about matching tables, see [[Table]](#processing-a-table).
 
     Inputs may also indicate that staging should stop when they do not have a valid value.  If an input definition
     specifies includes this:
@@ -398,7 +398,7 @@ to put into the context.  The difference is that it only happens if the mapping 
 `exclusion_tables`.
 
 4. Process each table, specified by `id`, in the mapping.  For a detailed description of how tables are processed, 
-see [Table](#processing-a-table).
+see [[Table]](#processing-a-table).
 
     Mapping tables may define `input_mapping` or `output_mapping`.  This allowing a single table to use different keys for inputs
     and how their output remapped to new keys as well.  
