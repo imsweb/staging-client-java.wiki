@@ -126,7 +126,7 @@ And here is what that schema selection table looks like.  This particular exampl
 ```
 
 The context is matched against all the schema selection tables to determine a list of matching schemas.  For more information about
-processing tables, see [[Table#processing-a-table]] for a complete description.  If no maching schemas are found, then staging stops with a
+processing tables, see (Processing a table)[[Table#processing-a-table]] for a complete description.  If no maching schemas are found, then staging stops with a
 result of `Result.FAILED_NO_MATCHING_SCHEMA`.  If multiple matching schemas are found, then staging stops with a result of
 `Result.FAILED_MULITPLE_MATCHING_SCHEMAS`.  If a single schema is found, processing continues.
 
