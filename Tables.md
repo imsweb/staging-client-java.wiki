@@ -42,7 +42,7 @@ Processing a table involves 2 things:
 
 Tables have 3 different types of columns:
 
-1. INPUT - these are used to match against the supplied context to find the match
+1. INPUT - the supplied context is matched against these columns
 2. DESCRIPTION - these columns are for information purpose only and are ignored during processing
 3. ENDPOINT - once a row is matched, these columns give instructions on what to do
 
