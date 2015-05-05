@@ -1,20 +1,20 @@
 This is a technical overview of the process of staging a case.  
 
-Each version of each staging algorithm consists of a set of `StagingSchema` and `StagingTable` entities.  All 
-logic and validation are contained within those entities.  In other words, there is no hidden logic within the 
-library.  The schemas and tables are represented internally by JSON files (which are the same JSON files that 
-[SEER*API](https://api.seer.cancer.gov) provides).  For example, here are the entities for algorithm "cs" and 
+Each version of each staging algorithm consists of a set of `StagingSchema` and `StagingTable` entities.  All
+logic and validation are contained within those entities.  In other words, there is no hidden logic within the
+library.  The schemas and tables are represented internally by JSON files (which are the same JSON files that
+[SEER*API](https://api.seer.cancer.gov) provides).  For example, here are the entities for algorithm "cs" and
 version "02.05.50":
 
-[Schemas](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/schemas)    
+[Schemas](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/schemas)
 [Tables](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/tables)
 
-The process of staging is actually the processing of a schema and all tables it references to produce output.  It 
-starts with calling `stage(StagingData data)`.  The `StagingData` passed to the API contains the user input for 
+The process of staging is actually the processing of a schema and all tables it references to produce output.  It
+starts with calling `stage(StagingData data)`.  The `StagingData` passed to the API contains the user input for
 the staging call.  At the end of the call, it will also contain the results.
 
-At the start of staging, a "context" is created.  The context consists of a map of key/value pairs.  The context 
-starts off with the input supplied to the `stage` call.  Each step in the staging process can add entries to the 
+At the start of staging, a "context" is created.  The context consists of a map of key/value pairs.  The context
+starts off with the input supplied to the `stage` call.  Each step in the staging process can add entries to the
 context or modify existing entries.
 
 For the purpose of this example, assume this input is supplied to the `stage` call:
@@ -66,7 +66,7 @@ public enum Result {
     // year of DX out of valid range
     FAILED_INVALID_YEAR_DX,
 
-    // a field that was flagged as "fail_on_invalid" has an invalid value
+    // an invalid input failed based on the schema "on_invalid_input"
     FAILED_INVALID_INPUT
 }
 ```
@@ -292,15 +292,23 @@ schema are iterated over and the following steps are taken for each one:
 
     For complete information about matching tables, see [Processing a Table](Tables#processing-a-table).
 
-    Inputs may also indicate that staging should stop when they do not have a valid value.  If an input definition
-    specifies includes this:
+    The schema field "on_invalid_input" defines what to do when an input is deemed invalid during the staging processing:
 
-    ```json
-    "fail_on_invalid": true
+    ```java
+    enum StagingInputErrorHandler {
+        // continue staging
+        CONTINUE,
+
+        // stop staging and return an failed result
+        FAIL,
+
+        // if the failed input is used for staging, stop staging and return an failed result; otherwise continue staging
+        FAIL_WHEN_USED_FOR_STAGING
+    }
     ```
 
-    then an invalid input for that key will stop processing and return a result of `Result.FAILED_INVALID_INPUT`.  If
-    `fail_on_invalid` is false or not specified, invalid inputs will add an error to the `StagingData` but not stop processing.
+    An invalid input will stop staging if "on_invalid_input" is FAIL.  It will also stop if it is FAIL_WHEN_USED_FOR_STAGING and
+    the input is used for staging.  If processing stops, the result of the staging is set to `Result.FAILED_INVALID_INPUT`.
 
 ### Initial Context
 
@@ -397,7 +405,7 @@ execute the second mapping.
 to put into the context.  The difference is that it only happens if the mapping is processed based on `inclusion_tables` and
 `exclusion_tables`.
 
-4. Process each table, specified by `id`, in the mapping.  For a detailed description of how tables are processed, 
+4. Process each table, specified by `id`, in the mapping.  For a detailed description of how tables are processed,
 see [Processing a Table](Tables#processing-a-table).
 
     Mapping tables may define `input_mapping` or `output_mapping`.  This allowing a single table to use different keys for inputs
