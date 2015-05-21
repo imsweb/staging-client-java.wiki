@@ -77,9 +77,10 @@ Staging can be broken down into these steps.
 2. [Schema Selection](#schema-selection)
 3. [Staging Errors](#staging-errors)
 4. [Input Validation and Defaults](#input-validation-and-defaults)
-5. [Initial Context](#initial-context)
+5. [Initialize Context](#initialize-context)
 6. [Process Mappings](#process-mappings)
-7. [Results](#results)
+7. [Output Validation](#output-validation)
+8. [Results](#results)
 
 ### Initial Validation
 
@@ -205,7 +206,10 @@ public enum Type {
     UNKNOWN_TABLE,
 
     // processing a table ended up in an infinite loop due to JUMPs
-    INFINITE_LOOP
+    INFINITE_LOOP,
+
+    // an output value was produced which was not contained in the output definition table
+    INVALID_OUTPUT
 }
 ```
 
@@ -215,7 +219,7 @@ The next step is that all supplied inputs in the context are trimmed or trailing
 between "", "&nbsp;", or "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;".  All will be evaluated as "".
 
 As this stage, all the inputs in the selected [Stomach](https://github.com/imsweb/staging-client-java/blob/master/src/main/resources/algorithms/cs/02.05.50/schemas/stomach.json)
-schema are iterated over and the following steps are taken for each one:  
+schema are iterated over and the following steps are taken for each one:
 
 1. If the input was not supplied in the context, add that key to the context.  For example:
 
@@ -310,10 +314,27 @@ schema are iterated over and the following steps are taken for each one:
     An invalid input will stop staging if "on_invalid_input" is FAIL.  It will also stop if it is FAIL_WHEN_USED_FOR_STAGING and
     the input is used for staging.  If processing stops, the result of the staging is set to `Result.FAILED_INVALID_INPUT`.
 
-### Initial Context
+### Initialize Context
 
-The next step is to add the initial context values.  A schema may define `initial_context` as a set of key/value pairs to put into
-the context at the start of the staging process.
+Once validation is complete, the context is initialized with values from the `outputs` and `initial_context`.
+
+First, an entry for every key defined in the `outputs` is added to the context.  If a key defines a `default`, that value will
+set.  If no `default` is defined, the key will have a blank value.
+
+Here is a partial example of the `outputs` definition for the
+[Stomach](https://github.com/imsweb/staging-client-java/blob/master/src/main/resources/algorithms/cs/02.05.50/schemas/stomach.json)
+schema :
+
+```java
+"outputs" : [
+    { "key" : "schema_number", "name" : "Schema Number", "default" : "44" },
+    { "key" : "csver_derived", "name" : "CS Version Derived", "default" : "020550"},
+    { "key" : "ajcc6_t", "name" : "AJCC6 T" },
+    { "key" : "ajcc6_tdescriptor", "name" : "AJCC6 T Descriptor" }
+]
+```
+
+After the `outputs` keys are added, any keys defined in the `initial_context` are added next.  
 
 ```json
 "initial_context": [
@@ -409,7 +430,7 @@ to put into the context.  The difference is that it only happens if the mapping 
 see [Processing a Table](Tables#processing-a-table).
 
     Mapping tables may define `input_mapping` or `output_mapping`.  This allowing a single table to use different keys for inputs
-    and how their output remapped to new keys as well.  
+    and how their output remapped to new keys as well.
 
     For example, here is the second table from the mapping above:
 
@@ -429,7 +450,7 @@ see [Processing a Table](Tables#processing-a-table).
 
     The `input_mapping` states that during the processing of the table, map the keys labeled as `from` to the keys specified as
     `to`.  In the above example, when the "ajcc7_stage_uam" table is processed, when it looks for the key "t", it will get its
-    values from "ajcc7_t".  
+    values from "ajcc7_t".
 
     The `output_mapping` states that specific output that results from processing the table will be mapped to a different key.  In
     the above example, the "ajcc7_stage_uam" table has an ENDPOINT that produces a key called "stage".  The `output_mapping` above
@@ -470,6 +491,15 @@ see [Processing a Table](Tables#processing-a-table).
 Every table that is processed during the mapping is added to the `path` in `StagingData` so that a record of all tables in the
 order they were processed is recorded.
 
+### Output Validation
+
+Once all the mappings have been processed, the only thing left to do is validate the output.  For every output defined in the
+`outputs` section that also defines a `table`, verify that the resulting value is contained in table.  If it is not, an
+error of `Type.INVALID_OUTPUT` will be added to the list of errors.
+
+The final step is to remove all keys from the context that are not defined in the `outputs`.  The staging process may create
+temporary outputs while calculating stage.  They are not included in the output unless specifically stated in the `outputs`.
+
 ### Results
 
 After all mappings have been processed, staging is complete.  The `StagingData` object now includes the following data:
@@ -477,7 +507,7 @@ After all mappings have been processed, staging is complete.  The `StagingData` 
 1. `result` - a code indicating whether staging was successful
 2. `schema_id` - the identifier of the schema used for staging
 3. `input` - the original input passed to the staging call
-4. `output` - the resulting output from the staging call
+4. `output` - the resulting output from the staging call; note this only includes keys defined in the `outputs` section
 5. `errors` - a list of errors that were encountered during staging
 6. `path` - a list of tables that were processed during staging in the order they were processed
 
