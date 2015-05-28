@@ -7,6 +7,7 @@ A `StagingSchema` represents sets of specific staging instructions. Determining 
 - title, subtitle, description and notes
 - schema selection criteria
 - input definitions describing the data needed for staging
+- output definitions describing the data produced from staging
 - list of table identifiers involved in the schema
 - a list of initial output values set at the start of staging
 - a list of mappings which represent the logic used to calculate staging output
