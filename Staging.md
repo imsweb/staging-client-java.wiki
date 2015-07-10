@@ -253,7 +253,7 @@ schema are iterated over and the following steps are taken for each one:
 
     In the end, every input specified in the schema will have a key in our context.
 
-2.  Validate all input.  Fields are optionally validated using a table.  For example:
+2.  Validate all non-blank input.  Blank values are not included in validation since fields which are not supplied (and which have no default value) should not produce errors.  If the blank input fails to find a match in a table during staging an error will be created at that point.  Inputs are optionally validated using a table.  For example:
 
     ```json
     {
