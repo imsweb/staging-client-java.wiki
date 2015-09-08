@@ -56,7 +56,7 @@ INPUT cell values support range, multiple values, and variable references.
 
 |Input     |Description                                          |
 |----------|-----------------------------------------------------|
-|""        | Matches an empty string                             |
+|""        | Matches an empty string or missing value (not contained in context).                            |
 |"*"       | Matches any value                                   |
 |"01"      | Matches the single value of 01                      |
 |"01,05,98"| Matches any of the 3 values listed                  |
