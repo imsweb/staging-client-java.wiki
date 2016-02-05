@@ -3,6 +3,7 @@
 **Supported Algorithms**
 
 - [[Collaborative Stage]]
+- [[TNM]]
 
 **Getting Started**
 
