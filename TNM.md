@@ -7,3 +7,9 @@ TNM categories, stage groups, and definitions are based on the Union for Interna
 Versions supported:
 
 - 1.0 (released February 2016)
+
+To use the TNM algorithm use the `TnmDataProvider`.
+
+```java
+Staging.getInstance(TnmDataProvider.getInstance(TnmVersion.v1_0));
+```
