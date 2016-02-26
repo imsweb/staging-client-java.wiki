@@ -1,11 +1,11 @@
-There are certain text fields that are specified using Markdown.  
+There are certain text fields that were designed to use Markdown.  
 
-For Schemas:
+For [[Schemas]]:
 
 - description
 - notes
 
-For Tables:
+For [[Tables]]:
 
 - description
 - notes
