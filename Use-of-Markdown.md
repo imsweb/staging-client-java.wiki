@@ -17,4 +17,4 @@ From the [CommonMark](http://commonmark.org/) site:
 
 > CommonMark is a standard, unambiguous syntax specification for Markdown, along with a suite of comprehensive tests to validate Markdown implementations against this specification.
 
-[CommonMark](http://commonmark.org/) has a large list of [implementations](https://github.com/jgm/CommonMark/wiki/List-of-CommonMark-Implementations) covering all common programming languages.  If you use one of those implementations to render these fields you can be assured it will render as intended. 
+[CommonMark](http://commonmark.org/) has a large list of validated [implementations](https://github.com/jgm/CommonMark/wiki/List-of-CommonMark-Implementations) covering all common programming languages.  If you use one of those implementations to render these fields you can be assured it will render as intended. 
