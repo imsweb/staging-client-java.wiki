@@ -4,7 +4,8 @@ A `StagingTable` represents the building blocks of the staging instructions spec
 - algorithm identifier (i.e. "cs")
 - algorithm version (i.e. "02.05.50")
 - name
-- title, subtitle (plain text)
+- title
+- subtitle
 - description, notes and footnotes (markdown)
 - list of column definitions
 - list of table data
