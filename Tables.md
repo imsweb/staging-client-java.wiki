@@ -31,7 +31,7 @@ StagingTable table = staging.getTable("ajcc7_stage");
 The tables are represented internally by JSON files (which are the same JSON files that [SEER*API](https://api.seer.cancer.gov)
 provides).  For example, here are all the tables used for algorithm "cs" and version "02.05.50"
 
-[Tables](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/tables)
+[CS Tables](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/tables)
 
 ### Processing a table
 
