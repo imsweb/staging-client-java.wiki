@@ -6,7 +6,7 @@ A `StagingTable` represents the building blocks of the staging instructions spec
 - name
 - title
 - subtitle
-- description, notes and footnotes ([[Use of Markdown]])
+- description, notes and footnotes (contains [[Markdown|Use of Markdown]])
 - list of column definitions
 - list of table data
 
