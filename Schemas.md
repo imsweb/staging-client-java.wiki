@@ -6,7 +6,7 @@ A `StagingSchema` represents sets of specific staging instructions. Determining 
 - name
 - title
 - subtitle
-- description and notes (markdown)
+- description and notes ([[Use of Markdown]])
 - schema selection criteria
 - input definitions describing the data needed for staging
 - output definitions describing the data produced from staging
