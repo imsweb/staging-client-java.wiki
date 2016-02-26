@@ -29,4 +29,4 @@ StagingSchema schema = staging.getSchema("prostate");
 The schemas are represented internally by JSON files (which are the same JSON files that [SEER*API](https://api.seer.cancer.gov)
 provides).  For example, here are all the schemas used for algorithm "cs" and version "02.05.50"
 
-[Schemas](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/schemas)
+[CS Schemas](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/schemas)
