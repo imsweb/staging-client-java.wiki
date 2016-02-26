@@ -4,7 +4,8 @@ A `StagingSchema` represents sets of specific staging instructions. Determining 
 - algorithm identifier (i.e. "cs")
 - algorithm version (i.e. "02.05.50")
 - name
-- title, subtitle, description and notes
+- title, subtitle (plain text)
+- description and notes (markdown)
 - schema selection criteria
 - input definitions describing the data needed for staging
 - output definitions describing the data produced from staging
