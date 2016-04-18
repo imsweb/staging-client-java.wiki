@@ -13,7 +13,7 @@ The process of staging is actually the processing of a schema and all tables it 
 starts with calling `stage(StagingData data)`.  The `StagingData` passed to the API contains the user input for
 the staging call.  At the end of the call, it will also contain the results.
 
-The input fields needed to stage a case can be determined through the schema input defintions.  Not all defined inputs 
+The input fields needed to stage a case can be determined through the schema input definitions.  Not all defined inputs 
 are required to stage a case.  If an input definition has `used_for_staging` defined as `true` then it needs to be supplied 
 to the API to produce a stage.  There is also a `metadata` field in the input definition which can indicate that the 
 collection of a field is required for a particular agency.
