@@ -288,8 +288,8 @@ schema are iterated over and the following steps are taken for each one:
     }
     ```
 
-    The "behavior" table has a single INPUT column which matches the key of the input we are validating.  If "behavior" is "0",
-    "1", "2" or "3" then the field is considered valid.  Otherwise, an error is added to the process.  The type of error depends
+    The `behavior` table has a single INPUT column which matches the key of the input we are validating.  If `behavior` is `0`,
+    `1`, `2` or `3` then the field is considered valid.  Otherwise, an error is added to the process.  The type of error depends
     on the input. If the input definition has a value of `true` for `used_for_staging`, an error of `Type.INVALID_REQUIRED_INPUT`
     will be added.  Otherwise an error of `Type.INVALID_NON_REQUIRED_INPUT` will be added.  Non-required input errors are less
     important since they do not affect the staging outputs.
