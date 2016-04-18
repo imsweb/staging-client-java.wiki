@@ -14,9 +14,9 @@ starts with calling `stage(StagingData data)`.  The `StagingData` passed to the 
 the staging call.  At the end of the call, it will also contain the results.
 
 The input fields needed to stage a case can be determined through the schema input definitions.  Not all defined inputs 
-are required to stage a case.  If an input definition has `used_for_staging` defined as `true` then it needs to be supplied 
-to the API to produce a stage.  There is also a `metadata` field in the input definition which can indicate that the 
-collection of a field is required for a particular agency.
+are required to stage a case.  If an input definition has `used_for_staging` defined as `true` then it needs to be 
+supplied to the API to produce a stage.  There is also a `metadata` field in the input definition which can indicate 
+that the collection of a field is required for a particular agency.
 
 At the start of staging, a "context" is created.  The context consists of a map of key/value pairs.  The context
 starts off with the input supplied to the `stage` call.  Each step in the staging process can add entries to the
@@ -94,7 +94,7 @@ to stage are not understood until the schema is determined.  Primary site and hi
 selection so thay are validated as a first step.  If they are not supplied, then staging stops with a result of
 `Result.FAILED_MISSING_SITE_OR_HISTOLOGY`.
 
-In this example, "site" is "C161" and "hist" is "8000".
+In this example, `site` is `C161` and `hist` is `8000`.
 
 ### Schema Selection
 
@@ -136,7 +136,7 @@ processing tables, see [Processing a Table](Tables#processing-a-table) for a com
 result of `Result.FAILED_NO_MATCHING_SCHEMA`.  If multiple matching schemas are found, then staging stops with a result of
 `Result.FAILED_MULITPLE_MATCHING_SCHEMAS`.  If a single schema is found, processing continues.
 
-In our example, "site", "hist" and "ssf25" match the second row of the stomach selection table and not other schemas.  A single
+In our example, `site`, `hist` and `ssf25` match the second row of the stomach selection table and not other schemas.  A single
 schema is found so processing continues on that schema.
 
 Once the schema is found, year of dignosis is validated.  The values for that are determined by the input definition in the
@@ -155,7 +155,7 @@ schema, here is the definition of the year of diagnosis:
 }
 ```
 
-The "cs_year_validation" table is used to check the incoming "year_dx" value of "2013".
+The `cs_year_validation` table is used to check the incoming `year_dx` value of `2013`.
 
 ```json
 {
@@ -240,7 +240,7 @@ schema are iterated over and the following steps are taken for each one:
     }
     ```
 
-    If `ssf3` is not supplied in the context, it will be added with a value of "988", which is specified as the `default`.  Some
+    If `ssf3` is not supplied in the context, it will be added with a value of `988`, which is specified as the `default`.  Some
     inputs do not specify a `default` value:
 
     ```json
@@ -270,7 +270,7 @@ schema are iterated over and the following steps are taken for each one:
     }
     ```
 
-    The "behavior" field in this case must match a row in the "behavior" table.
+    The `behavior` field in this case must match a row in the `behavior` table.
 
     ```json
     {
@@ -301,7 +301,7 @@ schema are iterated over and the following steps are taken for each one:
 
     For complete information about matching tables, see [Processing a Table](Tables#processing-a-table).
 
-    The schema field "on_invalid_input" defines what to do when an input is deemed invalid during the staging processing:
+    The schema field `on_invalid_input` defines what to do when an input is deemed invalid during the staging processing:
 
     ```java
     enum StagingInputErrorHandler {
@@ -316,7 +316,7 @@ schema are iterated over and the following steps are taken for each one:
     }
     ```
 
-    An invalid input will stop staging if "on_invalid_input" is FAIL.  It will also stop if it is FAIL_WHEN_USED_FOR_STAGING and
+    An invalid input will stop staging if `on_invalid_input` is FAIL.  It will also stop if it is FAIL_WHEN_USED_FOR_STAGING and
     the input is used for staging.  If processing stops, the result of the staging is set to `Result.FAILED_INVALID_INPUT`.
 
 ### Initialize Context
@@ -391,7 +391,7 @@ schema:
 Each mapping is processed in order.  For each mapping, here are the steps:
 
 1.  If there are any `inclusion_tables` specified, verify that the current context matches ALL inclusion tables.  In the example
-above, there is a single inclusion table, "ajcc7_inclusions_tqj":
+above, there is a single inclusion table, `ajcc7_inclusions_tqj`:
 
     ```json
     {
@@ -458,10 +458,10 @@ see [Processing a Table](Tables#processing-a-table).
     values from "ajcc7_t".
 
     The `output_mapping` states that specific output that results from processing the table will be mapped to a different key.  In
-    the above example, the "ajcc7_stage_uam" table has an ENDPOINT that produces a key called "stage".  The `output_mapping` above
-    specifies that instead of creating "stage" in the context, put that value under the key "ajcc7_stage" instead.
+    the above example, the `ajcc7_stage_uam` table has an ENDPOINT that produces a key called `stage`.  The `output_mapping` above
+    specifies that instead of creating `stage` in the context, put that value under the key `ajcc7_stage` instead.
 
-    Here is the table "ajcc7_stage_uam" for reference:
+    Here is the table `ajcc7_stage_uam` for reference:
 
     ```json
     {
