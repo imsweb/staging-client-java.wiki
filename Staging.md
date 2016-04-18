@@ -13,6 +13,11 @@ The process of staging is actually the processing of a schema and all tables it 
 starts with calling `stage(StagingData data)`.  The `StagingData` passed to the API contains the user input for
 the staging call.  At the end of the call, it will also contain the results.
 
+The input fields needed to stage a case can be determined through the schema input defintions.  Not all defined inputs 
+are required to stage a case.  If an input definition has `used_for_staging` defined as `true` then it needs to be supplied 
+to the API to produce a stage.  There is also a `metadata` field in the input definition which can indicate that the 
+collection of a field is required for a particular agency.
+
 At the start of staging, a "context" is created.  The context consists of a map of key/value pairs.  The context
 starts off with the input supplied to the `stage` call.  Each step in the staging process can add entries to the
 context or modify existing entries.
@@ -173,8 +178,8 @@ The "cs_year_validation" table is used to check the incoming "year_dx" value of 
 }
 ```
 
-This table contains a special variable called "ctx_current_year".  That value will automatically be replaced with the actual
-current year when matching the table.  Our context matches the first line since "2013" is between "2004" and "2015".  The second
+This table contains a special variable called `ctx_current_year`.  That value will automatically be replaced with the actual
+current year when matching the table.  Our context matches the first line since `2013` is between `2004` and `2015`.  The second
 input has a value of "\*" which means to match any value.  Year is considered valid and processing continues.  For more information
 about matching tables, see [Processing a Table](Tables#processing-a-table).
 
