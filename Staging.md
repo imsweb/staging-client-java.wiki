@@ -1,4 +1,4 @@
-This is a technical overview of the process of staging a case.  
+This is a technical overview of the process of staging a case.
 
 Each version of each staging algorithm consists of a set of `StagingSchema` and `StagingTable` entities.  All
 logic and validation are contained within those entities.  In other words, there is no hidden logic within the
@@ -13,9 +13,9 @@ The process of staging is actually the processing of a schema and all tables it 
 starts with calling `stage(StagingData data)`.  The `StagingData` passed to the API contains the user input for
 the staging call.  At the end of the call, it will also contain the results.
 
-The input fields needed to stage a case can be determined through the schema input definitions.  Not all defined inputs 
-are required to stage a case.  If an input definition has `used_for_staging` defined as `true` then it needs to be 
-supplied to the API to produce a stage.  There is also a `metadata` field in the input definition which can indicate 
+The input fields needed to stage a case can be determined through the schema input definitions.  Not all defined inputs
+are required to stage a case.  If an input definition has `used_for_staging` defined as `true` then it needs to be
+supplied to the API to produce a stage.  There is also a `metadata` field in the input definition which can indicate
 that the collection of a field is required for a particular agency.
 
 At the start of staging, a "context" is created.  The context consists of a map of key/value pairs.  The context
@@ -89,7 +89,13 @@ Staging can be broken down into these steps.
 
 ### Initial Validation
 
-There are certain field requirements that must be valid to even attempt staging.  The full list of required and valid inputs needed
+The first thing that is done with the input is to add specific context to it.  These are values that can be used in the process of
+staging but will not be returned in the result.  The context keys alway start with "ctx" and here are the current values:
+
+- `ctx_alg_version` repesents the version of the algorithm being executed
+- `ctx_year_current` is set to the current year
+
+Next, there are certain field requirements that must be valid to even attempt staging.  The full list of required and valid inputs needed
 to stage are not understood until the schema is determined.  Primary site and histology are the minimum requirements for schema
 selection so thay are validated as a first step.  If they are not supplied, then staging stops with a result of
 `Result.FAILED_MISSING_SITE_OR_HISTOLOGY`.
@@ -178,7 +184,7 @@ The `cs_year_validation` table is used to check the incoming `year_dx` value of 
 }
 ```
 
-This table contains a special variable called `ctx_current_year`.  That value will automatically be replaced with the actual
+This table contains what is called a context reference: `ctx_current_year`.  That value will automatically be replaced with the actual
 current year when matching the table.  Our context matches the first line since `2013` is between `2004` and `2015`.  The second
 input has a value of "\*" which means to match any value.  Year is considered valid and processing continues.  For more information
 about matching tables, see [Processing a Table](Tables#processing-a-table).
@@ -240,8 +246,10 @@ schema are iterated over and the following steps are taken for each one:
     }
     ```
 
-    If `ssf3` is not supplied in the context, it will be added with a value of `988`, which is specified as the `default`.  Some
-    inputs do not specify a `default` value:
+    If `ssf3` is not supplied in the context, it will be added with a value of `988`, which is specified as the `default`.  Note that the default may
+    also contain a context reference.  Context references represent a key to a value in the context and have two braces on each site.  For example, if the 
+    `default` was `{{other}}` then it will look up the value context with the key `other` and set that value for `ssf3`.  Some inputs do not specify a `default`
+    value:
 
     ```json
     {
@@ -324,7 +332,10 @@ schema are iterated over and the following steps are taken for each one:
 Once validation is complete, the context is initialized with values from the `outputs` and `initial_context`.
 
 First, an entry for every key defined in the `outputs` is added to the context.  If a key defines a `default`, that value will
-set.  If no `default` is defined, the key will have a blank value.
+set.  If no `default` is defined, the key will have a blank value.  Note that like `input` defaults, these defaults can also be
+context references.  Context references are surrounded by double braces and represent a key in the context.  So if the `default`
+was `{{ctx_alg_version}}` then it would use the value in the context at that key instead of that string itself.  `ctx_alg_version`
+is a special context variable that is available for all runs.
 
 Here is a partial example of the `outputs` definition for the
 [Stomach](https://github.com/imsweb/staging-client-java/blob/master/src/main/resources/algorithms/cs/02.05.50/schemas/stomach.json)
@@ -339,7 +350,7 @@ schema :
 ]
 ```
 
-After the `outputs` keys are added, any keys defined in the `initial_context` are added next.  
+After the `outputs` keys are added, any keys defined in the `initial_context` are added next.
 
 ```json
 "initial_context": [
