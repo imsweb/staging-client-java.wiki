@@ -89,8 +89,8 @@ Staging can be broken down into these steps.
 
 ### Initial Validation
 
-The first thing that is done with the input is to add specific context to it.  These are values that can be used in the process of
-staging but will not be returned in the result.  The context keys alway start with "ctx" and here are the current values:
+The first thing that is done with the input is to add specific context to it.  These are system values that can be used in the process of
+staging but will not be returned in the result.  The system context keys alway start with "ctx" and here are the current supported ones:
 
 - `ctx_alg_version` repesents the version of the algorithm being executed
 - `ctx_year_current` is set to the current year
@@ -247,7 +247,7 @@ schema are iterated over and the following steps are taken for each one:
     ```
 
     If `ssf3` is not supplied in the context, it will be added with a value of `988`, which is specified as the `default`.  Note that the default may
-    also contain a context reference.  Context references represent a key to a value in the context and have two braces on each site.  For example, if the 
+    also contain a context reference.  Context references represent a key to a value in the context and have two braces on each site.  For example, if the
     `default` was `{{other}}` then it will look up the value context with the key `other` and set that value for `ssf3`.  Some inputs do not specify a `default`
     value:
 
