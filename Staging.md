@@ -6,7 +6,7 @@ library.  The schemas and tables are represented internally by JSON files (which
 [SEER*API](https://api.seer.cancer.gov) provides).  For example, here are the entities for algorithm `cs` and
 version `02.05.50`:
 
-[Schemas](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/schemas)
+[Schemas](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/schemas)    
 [Tables](https://github.com/imsweb/staging-client-java/tree/master/src/main/resources/algorithms/cs/02.05.50/tables)
 
 The process of staging is actually the processing of a schema and all tables it references to produce output.  It
