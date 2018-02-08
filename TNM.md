@@ -12,10 +12,10 @@ NCI will be developing SEER Summary Stage 2017, which will be effective for diag
 
 Versions supported:
 
-- 1.1 (released April 2016)
+- 1.6 (released February 2018)
 
 To use the TNM algorithm use the `TnmDataProvider`.
 
 ```java
-Staging.getInstance(TnmDataProvider.getInstance(TnmVersion.v1_1));
+Staging.getInstance(TnmDataProvider.getInstance(TnmVersion.v1_6));
 ```
