@@ -62,7 +62,7 @@ public enum Result {
     // both primary site and histology must be supplied
     FAILED_MISSING_SITE_OR_HISTOLOGY,
 
-    // no matching schema was found
+    // no matching schema found; verify site and histology are correct; verify that schema discriminators are set when necessary and blank when not applicable
     FAILED_NO_MATCHING_SCHEMA,
 
     // multiple matching schemas were found; a discriminator is probably needed
