@@ -58,8 +58,8 @@ INPUT cell values support range, multiple values, and variable references.
 
 #### Ranges
 
-Ranges are handle differently based on whether the upper and lower values are numbers or strings.  They are considered numbers
-if they represents an integer or a floating point value.  
+Ranges are handled differently based on whether the upper and lower values are numbers or strings.  They are considered numbers
+if they represent an integer or a floating point value.  
 
 For example these are considered numbers:
 
@@ -75,10 +75,10 @@ These are not considered numbers:
 "1.1.1"    
 "1+1"    
 
-If the upper and lower values are strings, they are matched against using string comparison.  In those cases it only makes
+If the upper and lower values are strings, they are matched using string comparison.  In those cases, it only makes
 sense if the length of the upper and lower values are the same.
 
-If the upper and lower values are numbers, they are matched against using numeric comparison.  The value that is being tested
+If the upper and lower values are numbers, they are matched using numeric comparison.  The value that is being tested
 also needs to evaluate as a number.
 
 #### Examples
@@ -89,7 +89,6 @@ also needs to evaluate as a number.
 |"*"       | Matches any value                                   |
 |"01"      | Matches the single value of 01                      |
 |"01,05,98"| Matches any of the 3 values listed                  |
-|"01,90-98"| Matches 01 or any value between 90 and 98 inclusive |
 |"01,90-98"| Matches 01 or any value between 90 and 98 inclusive |
 |"0.1-999.1"| Matches any number between 0.1 and 999.1 inclusive |
 |"01-999"| Matches any number between 01 and 999 inclusive |
