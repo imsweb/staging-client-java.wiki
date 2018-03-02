@@ -64,16 +64,16 @@ if they represents an integer or a floating point value.
 For example these are considered numbers:
 
 "20"    
-"20.1"
-"-20"
-"-20.1"
+"20.1"    
+"-20"    
+"-20.1"    
 
 These are not considered numbers:
 
-"A"
-"A20"
-"1.1.1"
-"1+1"
+"A"    
+"A20"    
+"1.1.1"    
+"1+1"    
 
 If the upper and lower values are strings, they are matched against using string comparison.  In those cases it only makes
 sense if the length of the upper and lower values are the same.
