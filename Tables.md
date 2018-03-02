@@ -54,7 +54,34 @@ Matching a row uses the supplied context to match against all INPUT columns.  Ea
 interate over all INPUT cells.  Each INPUT column defines a `key` in its `definition`.  Use that key to get a value from the
 context and match is against the cell in the row.
 
-INPUT cell values support range, multiple values, and variable references.
+INPUT cell values support range, multiple values, and variable references.  
+
+#### Ranges
+
+Ranges are handle differently based on whether the upper and lower values are numbers or strings.  They are considered numbers
+if they represents an integer or a floating point value.  
+
+For example these are considered numbers:
+
+"20"    
+"20.1"
+"-20"
+"-20.1"
+
+These are not considered numbers:
+
+"A"
+"A20"
+"1.1.1"
+"1+1"
+
+If the upper and lower values are strings, they are matched against using string comparison.  In those cases it only makes
+sense if the length of the upper and lower values are the same.
+
+If the upper and lower values are numbers, they are matched against using numeric comparison.  The value that is being tested
+also needs to evaluate as a number.
+
+#### Examples
 
 |Input     |Description                                          |
 |----------|-----------------------------------------------------|
@@ -63,6 +90,10 @@ INPUT cell values support range, multiple values, and variable references.
 |"01"      | Matches the single value of 01                      |
 |"01,05,98"| Matches any of the 3 values listed                  |
 |"01,90-98"| Matches 01 or any value between 90 and 98 inclusive |
+|"01,90-98"| Matches 01 or any value between 90 and 98 inclusive |
+|"0.1-999.1"| Matches any number between 0.1 and 999.1 inclusive |
+|"01-999"| Matches any number between 01 and 999 inclusive |
+|"A01-A999"| Matches any string between A01 and A999 inclusive |
 |{{key1}}  | Matches the value of "key1" in the context          |
 
 As soon as a row is found which all INPUT columns match the context, then a match is considered found and the endpoints get
@@ -138,7 +169,7 @@ and the staging process will skip to the next mapping.
 ##### JUMP
 
 The JUMP types must supply a table identifier as their value.  It will cause the processing to jump out to another table, process
-that table, then return an continue processing the current table.  Tables can be chained together that way.  
+that table, then return an continue processing the current table.  Tables can be chained together that way.
 
 ```
 "JUMP:another_table_id"
@@ -306,7 +337,7 @@ Result:
 
 The final row is matched in this example.  Both ENDPOINT types are ERROR so the context is left unchanged.  If this was processed
 while staging, the staging results would have added an 2 errors to the results.  One would include the string
-"Bad set of values" and the other would be a more generic message indicating the table identifier and values 
+"Bad set of values" and the other would be a more generic message indicating the table identifier and values
 that were used to match.
 
 ```json
