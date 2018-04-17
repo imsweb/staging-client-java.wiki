@@ -8,10 +8,10 @@ For diagnosis years 2016-2017, SEER Summary Stage 2000 is required. SEER Summary
 
 Versions supported:
 
-- 1.6 (released February 2018)
+- 1.7 (released April 2018)
 
 To use the TNM algorithm use the `TnmDataProvider`.
 
 ```java
-Staging.getInstance(TnmDataProvider.getInstance(TnmVersion.v1_6));
+Staging.getInstance(TnmDataProvider.getInstance(TnmVersion.v1_7));
 ```
