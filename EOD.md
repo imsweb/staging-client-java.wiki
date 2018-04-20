@@ -14,7 +14,7 @@ All of the standard setting organizations will collect the predictive and progno
 
 Versions supported:
 
-- 1.0 (released March 2018)
+- 1.1 (released April 2018)
 
 To use the EOD algorithm use the `EodDataProvider`.
 
