@@ -11,5 +11,5 @@ The TNM algorithm exist in its own repository: https://github.com/imsweb/staging
 To use the TNM algorithm use the `TnmDataProvider`.
 
 ```java
-Staging.getInstance(TnmDataProvider.getInstance(TnmVersion.v1_7));
+Staging.getInstance(TnmDataProvider.getInstance(TnmVersion.LATEST));
 ```
