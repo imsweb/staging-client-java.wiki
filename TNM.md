@@ -6,9 +6,7 @@ TNM categories, stage groups, and definitions are based on the Union for Interna
 
 For diagnosis years 2016-2017, SEER Summary Stage 2000 is required. SEER Summary Stage 2000 should be collected manually unless the registry is collecting Collaborative Stage, which would derive Summary Stage 2000.
 
-Versions supported:
-
-- 1.7 (released April 2018)
+To use the algorithm, see the repository https://github.com/imsweb/staging-algorithm-tnm
 
 To use the TNM algorithm use the `TnmDataProvider`.
 
