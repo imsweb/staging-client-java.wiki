@@ -6,6 +6,12 @@ For cancer cases diagnosed January 1, 2024 and later (2018 and later in beta tes
 
 All the standard setting organizations will collect the predictive and prognostic factors through Site Specific Data Items (SSDIs). Unlike the SSFs, these data items have formats and code structures specific to the data item.
 
+To include Toronto Pediatric in your project, use the following dependency:
+
+```groovy
+implementation 'com.imsweb:staging-client-java-toronto:x.x.x'
+```
+
 To use the Toronto Pediatric algorithm use the `TorontoDataProvider`.
 
 ```java
