@@ -12,6 +12,12 @@ For cancer cases diagnosed January 1, 2018 and later, the NCI SEER program will 
 
 All of the standard setting organizations will collect the predictive and prognostic factors through Site Specific Data Items (SSDIs). Unlike the SSFs, these data items have formats and code structures specific to the data item.
 
+To include EOD in your project, use the following dependency:
+
+```groovy
+implementation 'com.imsweb:staging-client-java-eod-public:x.x.x'
+```
+
 To use the EOD algorithm use the `EodDataProvider`.
 
 ```java
