@@ -5,7 +5,7 @@
 - [[Collaborative Stage]]
 - [[TNM]]
 - [[EOD]]
-- [[Toronto-Pediatric]]
+- [[Pediatric]]
 
 **Getting Started**
 
